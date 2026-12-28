@@ -63,8 +63,8 @@
   function formatPrice(amount) {
     const num = Math.round(Number(amount) || 0)
       .toString()
-      .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-    return `${num} ${CONFIG.currencyLabel[state.lang]}`;
+      .replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+    return `\u2066${num}\u2069\u00A0${CONFIG.currencyLabel[state.lang]}`;
   }
 
   function getProduct(id) {

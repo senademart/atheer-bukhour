@@ -768,6 +768,8 @@ html[lang="fr"] .hero-title {
   font-size: 1.28rem;
   font-weight: 800;
   color: var(--burgundy-900);
+  unicode-bidi: isolate;
+  white-space: nowrap;
 }
 
 .product-title {
