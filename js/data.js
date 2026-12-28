@@ -21,8 +21,8 @@ window.ATHEER_CONFIG = {
   email: "contact@atheer-bukhour.dz",
   // Free delivery threshold in DZD (set to null to disable)
   freeDeliveryThreshold: null,
-  // Optional: Formspree URL (https://formspree.io/f/xxxxxx) or Google Apps Script URL
-  orderWebhookUrl: "",
+  // Google Apps Script Web App URL (receives every COD order into Google Sheets)
+  orderWebhookUrl: "https://script.google.com/macros/s/AKfycbzXcd1bvdEdlnOGU_0Hi_cAVO5ZSoTTkqAq69zAU2xmYBM512SeH1TVcLQlKEpJbMjqTA/exec",
   currencyLabel: {
     ar: "دج",
     fr: "DA"
