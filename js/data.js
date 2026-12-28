@@ -20,7 +20,7 @@ window.ATHEER_CONFIG = {
   tiktokUrl: "https://tiktok.com/@atheer.bukhour",
   email: "contact@atheer-bukhour.dz",
   // Free delivery threshold in DZD (set to null to disable)
-  freeDeliveryThreshold: 6000,
+  freeDeliveryThreshold: null,
   // Optional: Formspree URL (https://formspree.io/f/xxxxxx) or Google Apps Script URL
   orderWebhookUrl: "",
   currencyLabel: {
@@ -31,49 +31,34 @@ window.ATHEER_CONFIG = {
 
 window.ATHEER_PRODUCTS = [
   {
-    id: "classic-100g",
+    id: "petite-boite",
     image: "assets/atheer-hand.jpg",
-    weightAr: "100 غ",
-    weightFr: "100 g",
-    price: 1800,
-    badgeAr: "الأكثر طلباً",
-    badgeFr: "Signature",
-    titleAr: "بخور أثير الكلاسيكي",
-    titleFr: "Bukhoor Atheer Classique",
-    descAr: "مزيج متوازن من رقائق العود والأعشاب الطبيعية المنتقاة بعناية، مثالي لتعطير المنزل يومياً بعبق دافئ وثابت.",
-    descFr: "Un mélange harmonieux de bois d'oud et d'herbes naturelles soigneusement sélectionnées, idéal pour parfumer votre intérieur au quotidien.",
+    weightAr: "العلبة الصغيرة",
+    weightFr: "Petite boîte",
+    price: 1000,
+    badgeAr: "مثالية للتجربة",
+    badgeFr: "Petite boîte",
+    titleAr: "بخور أثير — العلبة الصغيرة",
+    titleFr: "Bukhoor Atheer — Petite boîte",
+    descAr: "مزيج متوازن من رقائق العود والأعشاب الطبيعية المنتقاة بعناية، مثالي لتجربة عبق أثير أو لتعطير المنزل يومياً برائحة دافئة وثابتة.",
+    descFr: "Un mélange harmonieux de bois d'oud et d'herbes naturelles soigneusement sélectionnées, idéal pour découvrir Atheer ou parfumer votre intérieur au quotidien.",
     notesAr: ["أعشاب طبيعية", "ورد دمشقي", "عود ناعم"],
     notesFr: ["Herbes naturelles", "Rose de Damas", "Oud doux"]
   },
   {
-    id: "royal-200g",
+    id: "grande-boite",
     image: "assets/oud-macro.jpg",
-    weightAr: "200 غ",
-    weightFr: "200 g",
-    price: 3200,
-    badgeAr: "فاخر • حجم عائلي",
-    badgeFr: "Best-seller",
-    titleAr: "الخلطة الملكية بالعود",
-    titleFr: "Mélange Royal à l'Oud",
-    descAr: "تركيبة مركزة من خشب العود الداكن، راتنج اللبان، براعم الورد الدمشقي والزيوت العطرية النفيسة لثبات يدوم طويلاً.",
-    descFr: "Une composition intense de bois d'oud, résine d'encens, boutons de rose de Damas et huiles précieuses offrant une tenue exceptionnelle.",
+    weightAr: "العلبة الكبيرة",
+    weightFr: "Grande boîte",
+    price: 2000,
+    badgeAr: "الأكثر طلباً",
+    badgeFr: "Grande boîte",
+    titleAr: "بخور أثير — العلبة الكبيرة",
+    titleFr: "Bukhoor Atheer — Grande boîte",
+    descAr: "حجم وافر يدوم طويلاً من بخور أثير الفاخر الغني برقائق العود، الأعشاب العطرية وبتلات الورد الدمشقي، مثالي للعائلة والمناسبات.",
+    descFr: "Un grand format généreux et durable du bukhoor Atheer, riche en copeaux d'oud, herbes aromatiques et pétales de rose de Damas. Idéal pour la famille et les occasions.",
     notesAr: ["عود فاخر", "عنبر ولبان", "ورد دمشقي"],
     notesFr: ["Oud précieux", "Ambre & Encens", "Rose de Damas"]
-  },
-  {
-    id: "prestige-gift",
-    image: "assets/gift-set.jpg",
-    weightAr: "طقم كامل",
-    weightFr: "Coffret complet",
-    price: 4500,
-    badgeAr: "مثالي للإهداء",
-    badgeFr: "Coffret Cadeau",
-    titleAr: "طقم الهدية الفاخر",
-    titleFr: "Coffret Prestige Cadeau",
-    descAr: "علبة بخور أثير الفاخرة مع مبخرة ذهبية أنيقة وحقيبة إهداء عنابية راقية. الخيار الأمثل للأعراس والأعياد والمناسبات.",
-    descFr: "Coffret de bukhoor Atheer accompagné d'un brûle-encens doré raffiné et d'un sac cadeau bordeaux. Parfait pour mariages, Aïd et réceptions.",
-    notesAr: ["بخور أثير", "مبخرة ذهبية", "حقيبة إهداء"],
-    notesFr: ["Bukhoor Atheer", "Mabkhara dorée", "Sac cadeau"]
   }
 ];
 
@@ -173,7 +158,7 @@ window.ATHEER_I18N = {
   ar: {
     pageTitle: "أثير للبخور | بخور تقليدي فاخر — التوصيل إلى 58 ولاية",
     metaDesc: "أثير للبخور: بخور طبيعي فاخر مصنوع بعناية من أجود الأعشاب والعود والزيوت العطرية النفيسة. التوصيل متوفر إلى 58 ولاية في الجزائر مع الدفع عند الاستلام.",
-    announcement: "التوصيل متوفر إلى 58 ولاية في الجزائر  •  الدفع عند الاستلام  •  توصيل مجاني ابتداءً من 6 000 دج",
+    announcement: "التوصيل متوفر إلى 58 ولاية في الجزائر  •  الدفع عند الاستلام (COD)",
     navHome: "الرئيسية",
     navCollection: "المجموعة",
     navCraft: "سرّ أثير",
@@ -202,8 +187,8 @@ window.ATHEER_I18N = {
     pillar4Sub: "توصيل آمن إلى جميع الولايات الـ 58",
 
     collectionEyebrow: "تشكيلتنا المختارة",
-    collectionTitle: "اختر عبقك المفضّل",
-    collectionDesc: "ثلاث إصدارات مصممة لتناسب كل أذواقك، من التعطير اليومي الهادئ إلى هدايا الأفراح والمناسبات.",
+    collectionTitle: "اختر الحجم المناسب لك",
+    collectionDesc: "متوفر بحجمين أنيقين: العلبة الصغيرة للتجربة والاستعمال اليومي، والعلبة الكبيرة للعائلة والمناسبات.",
     addToCart: "أضف للسلة",
     orderNowQuick: "اطلب الآن",
     addedToast: "تمت إضافة المنتج إلى السلة",
@@ -308,7 +293,7 @@ window.ATHEER_I18N = {
   fr: {
     pageTitle: "ATHEER Bukhour | Encens traditionnel de luxe — Livraison 58 wilayas",
     metaDesc: "Atheer Bukhour : encens artisanal 100 % naturel aux herbes précieuses, rose de Damas et bois d'oud. Livraison disponible vers les 58 wilayas d'Algérie avec paiement à la livraison (COD).",
-    announcement: "Livraison vers les 58 wilayas d'Algérie  •  Paiement à la livraison (COD)  •  Livraison offerte dès 6 000 DA",
+    announcement: "Livraison vers les 58 wilayas d'Algérie  •  Paiement à la livraison (COD)",
     navHome: "Accueil",
     navCollection: "Collection",
     navCraft: "Notre secret",
@@ -337,8 +322,8 @@ window.ATHEER_I18N = {
     pillar4Sub: "Expédition vers les 58 wilayas",
 
     collectionEyebrow: "LA COLLECTION",
-    collectionTitle: "Choisissez votre signature",
-    collectionDesc: "Trois éditions pensées pour tous les goûts, du rituel quotidien aux coffrets cadeaux d'exception.",
+    collectionTitle: "Choisissez votre format",
+    collectionDesc: "Disponible en deux formats élégants : petite boîte pour découvrir ou parfumer le quotidien, et grande boîte pour la famille et les occasions.",
     addToCart: "Ajouter",
     orderNowQuick: "Commander",
     addedToast: "Produit ajouté à votre panier",

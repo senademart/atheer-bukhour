@@ -4,7 +4,7 @@ Boutique vitrine bilingue (**Arabe RTL / Français LTR**) pour la marque **أث�
 
 ## ✨ Fonctionnalités
 - **Bilingue instantané** : Arabe (par défaut, RTL) ↔ Français (LTR) avec sauvegarde du choix.
-- **Catalogue de luxe** : 3 offres prêtes (Classique 100g, Mélange Royal 200g, Coffret Prestige Cadeau).
+- **Catalogue de luxe** : 2 formats prêts (**Petite boîte** `1 000 DA`, **Grande boîte** `2 000 DA`).
 - **Panier latéral & Commande directe (COD)** : ajout rapide, quantités, barre de livraison offerte.
 - **58 wilayas d'Algérie** : tarifs *À domicile* et *Stop Desk* dynamiques.
 - **Validation du numéro algérien** (`05 / 06 / 07`).
