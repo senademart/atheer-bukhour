@@ -14,8 +14,8 @@ window.ATHEER_CONFIG = {
   brandNameAr: "أثير",
   brandNameFr: "ATHEER",
   defaultLang: "ar",
-  // Replace with your real Algerian WhatsApp number (ex: 213550123456)
-  whatsappNumber: "213550000000",
+  // Real Algerian WhatsApp number (international format without + or spaces)
+  whatsappNumber: "213551620055",
   instagramUrl: "https://instagram.com/atheer.bukhour",
   tiktokUrl: "https://tiktok.com/@atheer.bukhour",
   email: "contact@atheer-bukhour.dz",

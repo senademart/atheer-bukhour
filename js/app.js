@@ -684,14 +684,48 @@
       localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(prev.slice(0, 20)));
     } catch (_) {}
 
-    // Optional Google Sheets / Formspree webhook
+    // Optional Google Sheets (Apps Script) / Formspree webhook
     if (CONFIG.orderWebhookUrl) {
+      const wilaya = getWilaya(wilayaCode);
+      const isAppsScript = CONFIG.orderWebhookUrl.includes("script.google.com");
+      const itemsText = order.items
+        .map((i) => {
+          const p = getProduct(i.id);
+          return `${p ? p.titleFr : i.id} x${i.qty}`;
+        })
+        .join(" | ");
+      const payload = {
+        date: new Date().toLocaleString("fr-DZ", { timeZone: "Africa/Algiers" }),
+        ref: order.ref,
+        fullName: order.fullName,
+        phone: `'${order.phone}`, // leading apostrophe preserves leading 0 in Google Sheets
+        wilaya: wilaya ? `${wilaya.code} - ${wilaya.fr} (${wilaya.ar})` : order.wilayaCode,
+        commune: order.commune,
+        deliveryType: order.deliveryType === "desk" ? "Stop Desk" : "À domicile",
+        items: itemsText,
+        subtotal: order.subtotal,
+        deliveryFee: order.deliveryFee,
+        total: order.total,
+        notes: order.notes,
+        lang: order.lang,
+        status: "Nouvelle"
+      };
       try {
-        await fetch(CONFIG.orderWebhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(order)
-        });
+        if (isAppsScript) {
+          // Use text/plain + no-cors to avoid CORS preflight rejection on Google Apps Script Web Apps
+          await fetch(CONFIG.orderWebhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          await fetch(CONFIG.orderWebhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
       } catch (_) {
         // Still proceed to show confirmation + WhatsApp button
       }
