@@ -342,6 +342,19 @@
     const optDeskLabel = document.getElementById("opt-desk-label");
     if (optHomeLabel) optHomeLabel.classList.toggle("selected", state.deliveryType === "home");
     if (optDeskLabel) optDeskLabel.classList.toggle("selected", state.deliveryType === "desk");
+    const isDesk = state.deliveryType === "desk";
+    const communeLbl = document.getElementById("customer-commune-label");
+    const communeInp = document.getElementById("customer-commune");
+    if (communeLbl) communeLbl.textContent = t(isDesk ? "formCommuneOpt" : "formCommune");
+    if (communeInp) {
+      communeInp.placeholder = t(isDesk ? "formCommuneOptPh" : "formCommunePh");
+      communeInp.required = !isDesk;
+      if (isDesk) {
+        communeInp.classList.remove("invalid");
+        const errCom = document.getElementById("err-commune");
+        if (errCom) errCom.textContent = "";
+      }
+    }
 
     // Checkout Summary items
     const summaryItems = document.getElementById("summary-items");
@@ -527,7 +540,7 @@
           `الاسم: ${order.fullName}`,
           `الهاتف: ${order.phone}`,
           `الولاية: ${wilayaName}`,
-          `البلدية / العنوان: ${order.commune}`,
+          order.commune ? `البلدية / العنوان: ${order.commune}` : null,
           `التوصيل: ${deliveryLabel}`,
           order.notes ? `ملاحظة: ${order.notes}` : null,
           `----------------`,
@@ -544,7 +557,7 @@
           `Nom : ${order.fullName}`,
           `Téléphone : ${order.phone}`,
           `Wilaya : ${wilayaName}`,
-          `Commune / Adresse : ${order.commune}`,
+          order.commune ? `Commune / Adresse : ${order.commune}` : null,
           `Livraison : ${deliveryLabel}`,
           order.notes ? `Note : ${order.notes}` : null,
           `----------------`,
@@ -646,7 +659,7 @@
       valid = false;
     }
 
-    if (commune.length < 2) {
+    if (state.deliveryType !== "desk" && commune.length < 2) {
       document.getElementById("err-commune").textContent = t("errCommune");
       communeEl.classList.add("invalid");
       valid = false;
